@@ -1,12 +1,20 @@
 'use client'
 import React, { useState } from 'react'
 import axios from 'axios'
+import { useSession, signIn, signOut } from 'next-auth/react'
+
 const page = () => {
 
     const [username, setUsername] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
+    const { data: session } = useSession()
 
+    if (session) {
+        alert("user created ")
+
+
+    }
 
     const handleform = async (e) => {
         try {
@@ -32,6 +40,9 @@ const page = () => {
         }
 
     }
+
+
+
     return (
 
         <>
@@ -82,7 +93,8 @@ const page = () => {
                     >
                         Signup
                     </button>
-
+                    <button className='bg-red-500 text-white py-3 rounded-md' onClick={() => signIn("google")}>Sign in</button>
+                    <button className='bg-red-500 text-white py-3 rounded-md' onClick={() => signOut()}>Sign out</button>
                 </form>
 
             </div>
