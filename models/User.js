@@ -10,7 +10,7 @@ const UserSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: [true, 'Please provide a password.'],
+    required: false,
     minlength: [6, 'Password must be at least 6 characters long.'],
   },
   username: {
@@ -22,8 +22,4 @@ const UserSchema = new mongoose.Schema({
   timestamps: true,
 });
 
-if (process.env.NODE_ENV === 'development') {
-  delete mongoose.models.User;
-}
-
-export default mongoose.models.User || mongoose.model('user', UserSchema);
+export default mongoose.models.User || mongoose.model('User', UserSchema);
